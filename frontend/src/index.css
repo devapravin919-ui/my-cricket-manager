@@ -1,0 +1,545 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --mcm-emerald: #087B50;
+  --mcm-emerald-light: #13A875;
+  --mcm-mint: #DFF5E9;
+  --mcm-bg: #F5FAF7;
+  --mcm-dark: #172C24;
+  --mcm-gold: #F2B544;
+  --mcm-grey: #E9EFEC;
+}
+
+@layer base {
+  body {
+    font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #F5FAF7;
+    color: #172C24;
+    @apply dark:bg-[#06130E] dark:text-slate-100 transition-colors duration-200 antialiased;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white/95 dark:bg-[#0D1F18]/90 backdrop-blur-md border border-[#E9EFEC] dark:border-emerald-900/40 rounded-2xl shadow-[0_8px_28px_-12px_rgba(8,123,80,0.14)] dark:shadow-[0_12px_32px_-12px_rgba(0,0,0,0.55)];
+  }
+  .glass-cricket-card {
+    @apply bg-white/90 dark:bg-[#0D1F18]/85 backdrop-blur-md border border-[#DFF5E9] dark:border-emerald-800/40 rounded-2xl shadow-[0_10px_30px_-12px_rgba(8,123,80,0.18)] dark:shadow-[0_12px_32px_-12px_rgba(0,0,0,0.6)];
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-white bg-gradient-to-r from-[#087B50] to-[#13A875] hover:from-[#066943] hover:to-[#0f9566] active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none transition-all shadow-md shadow-[#087B50]/25;
+  }
+  .btn-glow-emerald {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-white bg-gradient-to-r from-[#087B50] via-[#13A875] to-emerald-500 hover:brightness-110 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none transition-all shadow-[0_0_24px_rgba(19,168,117,0.42)] hover:shadow-[0_0_32px_rgba(19,168,117,0.65)];
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-[#172C24] bg-gradient-to-r from-[#F2B544] to-amber-400 hover:brightness-105 active:scale-[0.98] transition-all shadow-md shadow-[#F2B544]/30;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-[#172C24] dark:text-emerald-100 bg-[#E9EFEC] dark:bg-emerald-950/70 hover:bg-[#DFF5E9] dark:hover:bg-emerald-900/70 border border-transparent dark:border-emerald-800/40 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none transition-colors;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-white bg-rose-600 hover:bg-rose-700 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none transition-colors shadow-sm;
+  }
+  .input-field {
+    @apply w-full px-3.5 py-2.5 rounded-xl border border-[#d6e4dc] dark:border-emerald-900/60 bg-white dark:bg-[#081610] text-[#172C24] dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#13A875]/35 focus:border-[#087B50] transition-colors;
+  }
+  .label-text {
+    @apply block text-xs font-semibold uppercase tracking-wider text-[#172C24]/70 dark:text-emerald-300/75 mb-1.5;
+  }
+}
+
+/* Subtle mowed cricket-ground turf background */
+.cricket-ground-bg {
+  background-color: #F5FAF7;
+  background-image:
+    radial-gradient(circle at 14% 8%, rgba(19, 168, 117, 0.11) 0%, transparent 40%),
+    radial-gradient(circle at 88% 18%, rgba(8, 123, 80, 0.08) 0%, transparent 38%),
+    radial-gradient(circle at 50% 95%, rgba(242, 181, 68, 0.06) 0%, transparent 45%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(8, 123, 80, 0.024) 0px,
+      rgba(8, 123, 80, 0.024) 52px,
+      transparent 52px,
+      transparent 104px
+    );
+}
+.dark .cricket-ground-bg {
+  background-color: #06130E;
+  background-image:
+    radial-gradient(circle at 14% 8%, rgba(19, 168, 117, 0.13) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(8, 123, 80, 0.11) 0%, transparent 40%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(19, 168, 117, 0.025) 0px,
+      rgba(19, 168, 117, 0.025) 52px,
+      transparent 52px,
+      transparent 104px
+    );
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-emerald-300/70 dark:bg-emerald-800/70 rounded-full;
+}
+
+@keyframes floatParticle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(6px, -14px, 0) scale(1.15);
+    opacity: 0.78;
+  }
+}
+
+.cricket-particle {
+  animation: floatParticle 6s ease-in-out infinite;
+}
+
+@keyframes pageFadeSlide {
+  from {
+    opacity: 0.85;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: pageFadeSlide 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.font-orbitron {
+  font-family: 'Orbitron', system-ui, sans-serif;
+}
+.font-rajdhani {
+  font-family: 'Rajdhani', system-ui, sans-serif;
+}
+.font-poppins {
+  font-family: 'Poppins', system-ui, sans-serif;
+}
+
+/* ============================================================================
+   PAGE-SCOPED THEME TOKENS & CLASSES (Light/Dark default + Sunset Orange + Royal Purple)
+   Scoped strictly to .theme-sunset and .theme-purple wrappers on the 7 pages
+   so Login Page and Dashboard remain 100% unchanged.
+   ============================================================================ */
+
+.page-hero-banner {
+  background: linear-gradient(135deg, #172C24 0%, #087B50 54%, #13A875 100%);
+  border-color: rgba(52, 211, 153, 0.28);
+  box-shadow: 0 20px 35px -16px rgba(8, 123, 80, 0.3);
+  transition: background 320ms ease, border-color 320ms ease, box-shadow 320ms ease;
+}
+
+.scoreboard-hero {
+  background: linear-gradient(135deg, #172C24 0%, #0d3b2b 52%, #087B50 100%);
+  border-color: rgba(52, 211, 153, 0.28);
+  box-shadow: 0 22px 40px -16px rgba(8, 123, 80, 0.32);
+  transition: background 320ms ease, border-color 320ms ease, box-shadow 320ms ease;
+}
+
+/* Default Emerald Theme Tokens (Light & Dark) */
+.themed-accent-text {
+  color: #087B50;
+}
+.dark .themed-accent-text {
+  color: #13A875;
+}
+.themed-pill {
+  background-color: #DFF5E9;
+  color: #087B50;
+  border-color: rgba(19, 168, 117, 0.3);
+}
+.dark .themed-pill {
+  background-color: rgba(6, 78, 59, 0.55);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+.themed-surface-soft {
+  background-color: #F5FAF7;
+  border-color: #E9EFEC;
+}
+.dark .themed-surface-soft {
+  background-color: rgba(6, 44, 34, 0.42);
+  border-color: rgba(6, 95, 70, 0.45);
+}
+.themed-surface-highlight {
+  background-color: rgba(223, 245, 233, 0.65);
+  border-color: rgba(19, 168, 117, 0.45);
+}
+.dark .themed-surface-highlight {
+  background-color: rgba(6, 78, 59, 0.55);
+  border-color: rgba(19, 168, 117, 0.45);
+}
+.themed-icon-badge {
+  background: linear-gradient(135deg, #087B50, #13A875);
+  color: #ffffff;
+  box-shadow: 0 8px 20px -6px rgba(8, 123, 80, 0.42);
+}
+.themed-ring-avatar {
+  background: linear-gradient(135deg, #087B50, #13A875, #F2B544);
+}
+.themed-chart-bar {
+  background: linear-gradient(90deg, #087B50, #13A875);
+}
+.themed-chart-bar-top {
+  background: linear-gradient(90deg, #087B50, #13A875, #F2B544);
+}
+.themed-tab-active {
+  background: linear-gradient(90deg, #087B50, #13A875);
+  color: #ffffff;
+  box-shadow: 0 6px 16px -4px rgba(8, 123, 80, 0.35);
+}
+.themed-active-nav {
+  background: linear-gradient(90deg, #087B50, #13A875);
+  color: #ffffff;
+  box-shadow: 0 8px 18px -6px rgba(8, 123, 80, 0.35);
+}
+.themed-brand-icon {
+  background: linear-gradient(135deg, #087B50, #13A875);
+  color: #ffffff;
+  box-shadow: 0 8px 18px -6px rgba(8, 123, 80, 0.35);
+}
+.themed-nav-idle {
+  color: rgba(23, 44, 36, 0.82);
+}
+.dark .themed-nav-idle {
+  color: #cbd5e1;
+}
+.themed-nav-idle:hover {
+  background-color: rgba(223, 245, 233, 0.72);
+  color: #087B50;
+}
+.dark .themed-nav-idle:hover {
+  background-color: rgba(6, 78, 59, 0.55);
+  color: #6ee7b7;
+}
+.themed-table-head {
+  background-color: #F5FAF7;
+  color: rgba(23, 44, 36, 0.75);
+  border-color: #E9EFEC;
+}
+.dark .themed-table-head {
+  background-color: rgba(6, 44, 34, 0.38);
+  color: rgba(110, 231, 183, 0.8);
+  border-color: rgba(6, 95, 70, 0.45);
+}
+.themed-timeline-dot {
+  background-color: #13A875;
+}
+.themed-timeline-line::before {
+  background-color: #DFF5E9;
+}
+.dark .themed-timeline-line::before {
+  background-color: rgba(6, 95, 70, 0.6);
+}
+
+/* Smooth transitions across scoped themed pages */
+.theme-sunset,
+.theme-purple {
+  transition: background-color 320ms ease, color 260ms ease;
+}
+.theme-sunset .card,
+.theme-sunset .glass-cricket-card,
+.theme-sunset .btn-primary,
+.theme-sunset .btn-glow-emerald,
+.theme-sunset .btn-secondary,
+.theme-sunset .input-field,
+.theme-purple .card,
+.theme-purple .glass-cricket-card,
+.theme-purple .btn-primary,
+.theme-purple .btn-glow-emerald,
+.theme-purple .btn-secondary,
+.theme-purple .input-field {
+  transition: background 280ms ease, background-color 280ms ease, border-color 280ms ease, color 240ms ease, box-shadow 280ms ease;
+}
+
+/* ----------------------------------------------------------------------------
+   1. SUNSET ORANGE THEME (Scoped)
+   Primary: Sunset Orange (#EA580C), Secondary: Amber (#F59E0B),
+   Background: Soft Cream (#FFF8F1), Cards: White / Light Peach (#FFF3E6)
+   ---------------------------------------------------------------------------- */
+.cricket-ground-bg.theme-sunset {
+  background-color: #FFF8F1;
+  color: #431407;
+  background-image:
+    radial-gradient(circle at 14% 8%, rgba(249, 115, 22, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(245, 158, 11, 0.13) 0%, transparent 40%),
+    radial-gradient(circle at 50% 95%, rgba(251, 146, 60, 0.10) 0%, transparent 45%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(234, 88, 12, 0.024) 0px,
+      rgba(234, 88, 12, 0.024) 52px,
+      transparent 52px,
+      transparent 104px
+    );
+}
+.theme-sunset .themed-sidebar {
+  background-color: rgba(255, 252, 248, 0.96);
+  border-color: #FED7AA;
+  box-shadow: 6px 0 28px -14px rgba(234, 88, 12, 0.18);
+}
+.theme-sunset .themed-topbar {
+  background-color: rgba(255, 252, 248, 0.95);
+  border-color: #FED7AA;
+}
+.theme-sunset .themed-sidebar-divider {
+  border-color: #FED7AA;
+}
+.theme-sunset .themed-brand-icon,
+.theme-sunset .themed-active-nav,
+.theme-sunset .themed-icon-badge,
+.theme-sunset .themed-tab-active {
+  background: linear-gradient(135deg, #EA580C 0%, #F59E0B 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 22px -6px rgba(234, 88, 12, 0.45);
+}
+.theme-sunset .themed-nav-idle {
+  color: #5c2b16;
+}
+.theme-sunset .themed-nav-idle:hover {
+  background-color: #FFEDD5;
+  color: #C2410C;
+}
+.theme-sunset .card,
+.theme-sunset .glass-cricket-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 245, 235, 0.92) 100%);
+  border-color: #FED7AA;
+  box-shadow: 0 12px 32px -14px rgba(234, 88, 12, 0.22);
+}
+.theme-sunset .btn-primary,
+.theme-sunset .btn-glow-emerald {
+  background: linear-gradient(135deg, #EA580C 0%, #F59E0B 100%);
+  color: #ffffff;
+  border-color: rgba(251, 146, 60, 0.5);
+  box-shadow: 0 0 24px rgba(249, 115, 22, 0.42);
+}
+.theme-sunset .btn-primary:hover,
+.theme-sunset .btn-glow-emerald:hover {
+  box-shadow: 0 0 32px rgba(249, 115, 22, 0.65);
+  filter: brightness(1.06);
+}
+.theme-sunset .btn-secondary {
+  background-color: #FFEDD5;
+  color: #7C2D12;
+  border-color: #FED7AA;
+}
+.theme-sunset .btn-secondary:hover {
+  background-color: #FED7AA;
+}
+.theme-sunset .input-field {
+  border-color: #FDBA74;
+  color: #431407;
+  background-color: #ffffff;
+}
+.theme-sunset .input-field:focus {
+  border-color: #EA580C;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.24);
+}
+.theme-sunset .label-text {
+  color: #9A3412;
+}
+.theme-sunset .page-hero-banner {
+  background: linear-gradient(135deg, #7C2D12 0%, #EA580C 52%, #F59E0B 100%);
+  border-color: rgba(253, 186, 116, 0.45);
+  box-shadow: 0 22px 40px -16px rgba(234, 88, 12, 0.45);
+}
+.theme-sunset .scoreboard-hero {
+  background: linear-gradient(135deg, #431407 0%, #9A3412 50%, #EA580C 100%);
+  border-color: rgba(251, 146, 60, 0.45);
+  box-shadow: 0 22px 40px -16px rgba(234, 88, 12, 0.45);
+}
+.theme-sunset .themed-accent-text {
+  color: #C2410C;
+}
+.theme-sunset .themed-pill {
+  background-color: #FFEDD5;
+  color: #9A3412;
+  border-color: #FDBA74;
+}
+.theme-sunset .themed-surface-soft {
+  background-color: #FFF7ED;
+  border-color: #FED7AA;
+}
+.theme-sunset .themed-surface-highlight {
+  background-color: rgba(255, 237, 213, 0.8);
+  border-color: rgba(249, 115, 22, 0.5);
+}
+.theme-sunset .themed-ring-avatar {
+  background: linear-gradient(135deg, #EA580C, #F59E0B, #FDE047);
+}
+.theme-sunset .themed-chart-bar {
+  background: linear-gradient(90deg, #EA580C, #F59E0B);
+}
+.theme-sunset .themed-chart-bar-top {
+  background: linear-gradient(90deg, #C2410C, #EA580C, #FBBF24);
+}
+.theme-sunset .themed-table-head {
+  background-color: #FFF7ED;
+  color: #7C2D12;
+  border-color: #FED7AA;
+}
+.theme-sunset .themed-timeline-dot {
+  background-color: #F97316;
+}
+.theme-sunset .themed-timeline-line::before {
+  background-color: #FED7AA;
+}
+.theme-sunset .themed-row-hover:hover {
+  background-color: rgba(255, 237, 213, 0.55);
+}
+.theme-sunset .themed-focus-ring {
+  box-shadow: 0 0 0 2px #EA580C;
+}
+
+/* ----------------------------------------------------------------------------
+   2. ROYAL PURPLE THEME (Scoped)
+   Primary: Royal Purple (#6D28D9), Secondary: Violet (#8B5CF6),
+   Background: Soft Lavender (#F7F4FF), Cards: White / Light Purple (#F5F3FF)
+   ---------------------------------------------------------------------------- */
+.cricket-ground-bg.theme-purple {
+  background-color: #F7F4FF;
+  color: #2E1065;
+  background-image:
+    radial-gradient(circle at 14% 8%, rgba(109, 40, 217, 0.12) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(139, 92, 246, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 50% 95%, rgba(167, 139, 250, 0.10) 0%, transparent 45%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(109, 40, 217, 0.022) 0px,
+      rgba(109, 40, 217, 0.022) 52px,
+      transparent 52px,
+      transparent 104px
+    );
+}
+.theme-purple .themed-sidebar {
+  background-color: rgba(252, 250, 255, 0.96);
+  border-color: #DDD6FE;
+  box-shadow: 6px 0 28px -14px rgba(109, 40, 217, 0.18);
+}
+.theme-purple .themed-topbar {
+  background-color: rgba(252, 250, 255, 0.95);
+  border-color: #DDD6FE;
+}
+.theme-purple .themed-sidebar-divider {
+  border-color: #DDD6FE;
+}
+.theme-purple .themed-brand-icon,
+.theme-purple .themed-active-nav,
+.theme-purple .themed-icon-badge,
+.theme-purple .themed-tab-active {
+  background: linear-gradient(135deg, #6D28D9 0%, #8B5CF6 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 22px -6px rgba(109, 40, 217, 0.44);
+}
+.theme-purple .themed-nav-idle {
+  color: #3b1d70;
+}
+.theme-purple .themed-nav-idle:hover {
+  background-color: #EDE9FE;
+  color: #6D28D9;
+}
+.theme-purple .card,
+.theme-purple .glass-cricket-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.97) 0%, rgba(245, 243, 255, 0.93) 100%);
+  border-color: #DDD6FE;
+  box-shadow: 0 12px 32px -14px rgba(109, 40, 217, 0.2);
+}
+.theme-purple .btn-primary,
+.theme-purple .btn-glow-emerald {
+  background: linear-gradient(135deg, #6D28D9 0%, #8B5CF6 100%);
+  color: #ffffff;
+  border-color: rgba(167, 139, 250, 0.5);
+  box-shadow: 0 0 24px rgba(139, 92, 246, 0.42);
+}
+.theme-purple .btn-primary:hover,
+.theme-purple .btn-glow-emerald:hover {
+  box-shadow: 0 0 32px rgba(139, 92, 246, 0.65);
+  filter: brightness(1.06);
+}
+.theme-purple .btn-secondary {
+  background-color: #EDE9FE;
+  color: #4C1D95;
+  border-color: #DDD6FE;
+}
+.theme-purple .btn-secondary:hover {
+  background-color: #DDD6FE;
+}
+.theme-purple .input-field {
+  border-color: #C4B5FD;
+  color: #2E1065;
+  background-color: #ffffff;
+}
+.theme-purple .input-field:focus {
+  border-color: #6D28D9;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.24);
+}
+.theme-purple .label-text {
+  color: #5B21B6;
+}
+.theme-purple .page-hero-banner {
+  background: linear-gradient(135deg, #2E1065 0%, #6D28D9 52%, #8B5CF6 100%);
+  border-color: rgba(196, 181, 253, 0.45);
+  box-shadow: 0 22px 40px -16px rgba(109, 40, 217, 0.45);
+}
+.theme-purple .scoreboard-hero {
+  background: linear-gradient(135deg, #1E1B4B 0%, #4C1D95 50%, #6D28D9 100%);
+  border-color: rgba(167, 139, 250, 0.45);
+  box-shadow: 0 22px 40px -16px rgba(109, 40, 217, 0.45);
+}
+.theme-purple .themed-accent-text {
+  color: #6D28D9;
+}
+.theme-purple .themed-pill {
+  background-color: #EDE9FE;
+  color: #5B21B6;
+  border-color: #C4B5FD;
+}
+.theme-purple .themed-surface-soft {
+  background-color: #F5F3FF;
+  border-color: #DDD6FE;
+}
+.theme-purple .themed-surface-highlight {
+  background-color: rgba(237, 233, 254, 0.85);
+  border-color: rgba(139, 92, 246, 0.5);
+}
+.theme-purple .themed-ring-avatar {
+  background: linear-gradient(135deg, #6D28D9, #8B5CF6, #F2B544);
+}
+.theme-purple .themed-chart-bar {
+  background: linear-gradient(90deg, #6D28D9, #8B5CF6);
+}
+.theme-purple .themed-chart-bar-top {
+  background: linear-gradient(90deg, #4C1D95, #6D28D9, #C084FC);
+}
+.theme-purple .themed-table-head {
+  background-color: #F5F3FF;
+  color: #4C1D95;
+  border-color: #DDD6FE;
+}
+.theme-purple .themed-timeline-dot {
+  background-color: #8B5CF6;
+}
+.theme-purple .themed-timeline-line::before {
+  background-color: #DDD6FE;
+}
+.theme-purple .themed-row-hover:hover {
+  background-color: rgba(237, 233, 254, 0.6);
+}
+.theme-purple .themed-focus-ring {
+  box-shadow: 0 0 0 2px #6D28D9;
+}

@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: my-cricket-manager
+    runtime: node
+    plan: free
+    buildCommand: cd frontend && npm install && npm run build && cd ../backend && npm install
+    startCommand: cd backend && npm run migrate && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: SESSION_TTL_HOURS
+        value: 168
+      - key: AUTH_RATE_LIMIT_MAX
+        value: 50
+      - key: ALLOW_LOCAL_RESET_PREVIEW
+        value: "false"
+      - key: MONGODB_URI
+        sync: false

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#059669" />
+    <title>Offline — Cricket Management System</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: linear-gradient(135deg, #020617, #064e3b, #0f172a);
+        color: #f8fafc;
+      }
+      .card {
+        max-width: 440px;
+        width: 100%;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(16, 185, 129, 0.35);
+        border-radius: 20px;
+        padding: 28px;
+        text-align: center;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      }
+      .icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        margin: 0 auto 14px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 22px;
+      }
+      p {
+        margin: 0 0 16px;
+        font-size: 14px;
+        line-height: 1.5;
+        color: #cbd5e1;
+      }
+      .box {
+        text-align: left;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 12px;
+        color: #94a3b8;
+        margin-bottom: 18px;
+      }
+      .box strong {
+        color: #34d399;
+      }
+      button {
+        width: 100%;
+        border: 0;
+        border-radius: 12px;
+        padding: 12px 16px;
+        font-size: 14px;
+        font-weight: 700;
+        color: #fff;
+        background: #059669;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #047857;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <img src="/icons/icon-192.png" alt="Cricket Manager" class="icon" />
+      <h1>You Are Offline</h1>
+      <p>
+        Cricket Management System could not reach the server. Please check your Wi-Fi or mobile data connection.
+      </p>
+      <div class="box">
+        <strong>Requires Internet Access:</strong>
+        <ul style="margin: 6px 0 0 16px; padding: 0;">
+          <li>Signing in, registering, and syncing your profile</li>
+          <li>Creating/editing players, teams, and matches</li>
+          <li>Live ball-by-ball scoring and shared database updates</li>
+        </ul>
+      </div>
+      <button onclick="window.location.reload()">Retry Connection</button>
+    </div>
+  </body>
+</html>

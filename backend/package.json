@@ -1,0 +1,26 @@
+{
+  "name": "my-cricket-manager-backend",
+  "version": "1.0.0",
+  "description": "Backend API and Cricket Scoring Engine for My Cricket Manager",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "migrate": "node utils/migrateDatabase.js",
+    "bootstrap-admin": "node utils/bootstrapAdmin.js",
+    "seed": "node seed.js",
+    "test": "node tests/scoringEngine.test.js && node tests/authAndRbac.test.js"
+  },
+  "dependencies": {
+    "argon2": "^0.45.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^8.7.6",
+    "mongoose": "^8.5.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

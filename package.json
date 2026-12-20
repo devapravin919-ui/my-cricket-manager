@@ -1,0 +1,15 @@
+{
+  "name": "my-cricket-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "My Cricket Manager - Multi-user local cricket management PWA",
+  "scripts": {
+    "build": "cd frontend && npm install && npm run build && cd ../backend && npm install",
+    "start": "cd backend && npm start",
+    "migrate": "cd backend && npm run migrate",
+    "test": "cd backend && npm test"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
