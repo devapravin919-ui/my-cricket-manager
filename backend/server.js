@@ -4,7 +4,9 @@ const fs = require('fs');
 const express = require('express');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
+const mongoose = require('mongoose');
 const connectDB = require('./config/db');
+const { bootstrapAdmin } = require('./utils/bootstrapAdmin');
 
 const authRoutes = require('./routes/authRoutes');
 const profileRoutes = require('./routes/profileRoutes');
@@ -35,8 +37,41 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', app: 'My Cricket Manager API' });
+  res.json({
+    status: 'ok',
+    app: 'My Cricket Manager API',
+    dbConnected: mongoose.connection.readyState === 1,
+    hasMongoUri: Boolean(process.env.MONGODB_URI)
+  });
 });
+
+// Ensure cached MongoDB connection on serverless invocations (e.g. Vercel)
+if (process.env.VERCEL) {
+  app.use('/api', async (req, res, next) => {
+    if (!process.env.MONGODB_URI) {
+      return res.status(503).json({
+        message: 'Database not configured. Add MONGODB_URI in Vercel Environment Variables.'
+      });
+    }
+    try {
+      await connectDB();
+      if (!global.__mcmAdminChecked && process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
+        global.__mcmAdminChecked = true;
+        await bootstrapAdmin({
+          fullName: process.env.ADMIN_NAME || 'Club Admin',
+          email: process.env.ADMIN_EMAIL,
+          phoneNumber: process.env.ADMIN_PHONE || '9999999999',
+          password: process.env.ADMIN_PASSWORD
+        }).catch((err) => {
+          console.error('Admin bootstrap skipped:', err.message);
+        });
+      }
+      next();
+    } catch (err) {
+      next(err);
+    }
+  });
+}
 
 app.use('/api/auth', authRoutes);
 app.use('/api/profile', profileRoutes);
@@ -47,9 +82,9 @@ app.use('/api/matches', matchRoutes);
 app.use('/api/scoring', scoringRoutes);
 app.use('/api', statsRoutes);
 
-// Serve built PWA frontend in production / standalone mode
+// Serve built PWA frontend in standalone Node/Render production mode
 const frontendDistDir = path.resolve(__dirname, '../frontend/dist');
-if (process.env.SERVE_FRONTEND !== 'false' && fs.existsSync(path.join(frontendDistDir, 'index.html'))) {
+if (!process.env.VERCEL && process.env.SERVE_FRONTEND !== 'false' && fs.existsSync(path.join(frontendDistDir, 'index.html'))) {
   app.use(
     express.static(frontendDistDir, {
       setHeaders: (res, filePath) => {
@@ -97,8 +132,12 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 5000;
 
-connectDB().then(() => {
-  app.listen(PORT, () => {
-    console.log(`My Cricket Manager backend running on http://localhost:${PORT}`);
+if (require.main === module && !process.env.VERCEL) {
+  connectDB().then(() => {
+    app.listen(PORT, () => {
+      console.log(`My Cricket Manager backend running on http://localhost:${PORT}`);
+    });
   });
-});
+}
+
+module.exports = app;
