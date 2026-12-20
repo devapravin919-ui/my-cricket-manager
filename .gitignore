@@ -22,3 +22,6 @@ Thumbs.db
 mongodb-data/
 backups/
 .vercel
+
+.vercel
+.env*
